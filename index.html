@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteo Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div class="afficheprinc">
+            <section>
+                <section class="leszonedetext">
+                    <input type="text" placeholder="Saisie le nom de la ville" id="zs">
+                    <button id="bt">
+                        <img src="search.png" alt="">
+                    </button>
+                </section>
+            </section>
+        </div>
+        <div class="w">
+            <h2 id="ville"></h2>
+            <img id="weatherImage" src="" alt="Météo">
+            <p id="des"></p>
+            <p id="temp"></p>
+            <p id="wind"></p>
+        </div>
+
+    <script>
+        const vs = document.getElementById('zs');
+        const btn = document.getElementById('bt'); 
+        const ville = document.getElementById('ville');
+        const des = document.getElementById('des');
+        const temp = document.getElementById('temp');
+        const wind = document.getElementById('wind');
+        const img = document.getElementById('weatherImage');
+
+        const apik = "3045dd712ffe6e702e3245525ac7fa38";
+
+        function convertion(val){
+            return +(val - 273).toFixed(2);
+        }
+
+        function sky(t){
+            const img = document.getElementById('weatherImage');
+            if (t > 15) {
+                img.src = "soleil.png";  
+            } else if (t >= 11 && t <= 15) {
+                img.src = "nusol.png";
+            } else if (t >= 5 && t < 11) {
+                img.src = "nuage.png";
+            } else if (t >= 0 && t < 5) {
+                img.src = "pluie.png";
+            } else if (t >= -10 && t < 0){
+                img.src = "neige.png";
+            } else {
+                img.src = "froid.png";
+            }
+        } 
+
+        btn.addEventListener('click', function(){
+            const vsValue = vs.value;
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${vsValue}&appid=${apik}`)
+                .then(res => res.json())
+                .then(data => {
+                    var nameval = data['name'];
+                    
+                    //*var descrip = data['weather'][0]['description'];
+                    //*des.innerHTML = `Le ciel : <span>${sky(convertion(temperature))}</span>`;
+                    var temperature = data['main']['temp'];
+                    var wndspd = data['wind']['speed'];
+
+                    ville.innerHTML = `Weather of <span>${nameval}</span>`;
+                    temp.innerHTML = `<span>${convertion(temperature)}°C</span>`;
+                    //*des.innerHTML = `Le ciel : <span>${descrip}</span>`;
+                    wind.innerHTML = `<span><img src="wind.png"><p>${wndspd} km/h</p></span>`;
+                    sky(convertion(temperature));
+                    
+
+                })
+                .catch(err => alert('Vous avez entré un nom de ville erroné'));
+        });
+    </script>
+</body>
+</html>
+
+        

@@ -1,0 +1,118 @@
+*{margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: "poppins", sans-serif;}
+body{display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url(bg.jpg);
+    background-size: cover;
+    background-position: center;}
+.afficheprinc{width: 410px;
+              position: relative;
+              height: 58vh;
+              padding: 20px;
+              border-radius: 16px;
+              backdrop-filter: blur(4px);
+              color: #fff;
+              background-color: rgba(255, 255, 255, .3);
+              }
+/*.leszonedetext{
+    position: relative;
+    width: 400px;
+    height: 355px;
+    background-color: purple;
+    border-radius: 25px;
+    color: #fff;
+    padding: 20px;
+               /*text-align: center;
+               justify-content: center;
+               background: white;
+               border-radius: 25px;
+               width: 440px;
+               height: 6.9rem;
+}*/
+.leszonedetext input[type="text"]{
+    height: 3.5rem;
+    width: 23.5rem;
+    
+    background: #212121;
+    position: absolute;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: transparent;
+    border: 3px solid #000000;
+    border-radius: 25px;
+    margin-right: 4px;
+    padding: 10px;
+}
+#temp{font-weight: bolder;
+        margin-left: 160px;}
+#weatherImage{margin-left: 223px;}
+#bt{
+    height: 3.2rem;
+    width: 3.2rem;
+    background-color: rgba(255, 255, 255, .0);
+    font-weight: bold;
+    /*color: white;*/
+    font-size: 1.2rem;
+    margin-left: 325px;
+    margin-top: 5px;
+    position: absolute;
+    float: right;
+    border: none;
+    border-radius: 25px;
+}
+.affichmet{
+    text-align: center;
+    color: #16a864;
+    border-radius: 25px;
+    width: 440px;
+    height: 3.9rem;
+}
+
+.w{
+    /*background: purple;*/
+    height: 30vh;
+    position: absolute;
+    margin-top: 60px;
+    margin-right: 150px;
+    border-radius: 25px;
+}
+.w h2{
+    /*background: purple;*/
+    color: rgb(0, 0, 0);
+    font-family: sans-serif;
+    text-align: center;
+    height: 30px;
+    border-radius: 25px;
+    margin-top: -20px;
+    margin-left: 150px;
+}
+.w p{
+    margin: 20px 50px;
+    margin-right: 20px;
+    text-align: left;
+    font-size: 23px;
+}
+.w p span{
+    color: #000000;
+    font-size: 20px;
+    margin-left: 80px;
+    /*margin-left: 145px;*/
+}
+#wind{margin-left:130px;
+      position: absolute;}
+.w p span p{
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: lighter;
+    position: absolute;
+    margin-top: -60px;
+    margin-left: 145px;
+}
+.w h2 span{
+    font-size: 26px;
+    color: #ffffff;
+}
